@@ -1,6 +1,6 @@
 fSlider_ws是一个Node.js的超轻量级的WebSocket扩展框架。
 
-[诞生缘由](https://github.com/abbshr/fSlider-WebSocketFramework/wiki/%E8%AF%9E%E7%94%9F%E7%BC%98%E7%94%B1)
+####[诞生缘由](https://github.com/abbshr/fSlider-WebSocketFramework/wiki/%E8%AF%9E%E7%94%9F%E7%BC%98%E7%94%B1)
 
 #### 特色
 + 本着易于使用的原则，当然以容易使用为首～
@@ -23,6 +23,7 @@ npm install fslider_ws
 
 npm test
 ```
+###[例子](https://github.com/abbshr/fSlider-WebSocketFramework/wiki/%E4%BE%8B%E5%AD%90)
 
 ###[参考手册-Server端](https://github.com/abbshr/fSlider-WebSocketFramework/wiki/Server%E7%AB%AF%E5%8F%82%E8%80%83%E6%89%8B%E5%86%8C)
 
