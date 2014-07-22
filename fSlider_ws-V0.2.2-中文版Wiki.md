@@ -198,6 +198,7 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   强制关闭连接。即服务器自主断开底层TCP连接。
   - `client.close`方法
   正常关闭连接。发送`CLOSE HandShake Frame`。
+  
 ##### System-Level Events
 
 **Note：应用程序里定义的事件名称尽量不要与这些预定义的事件名称冲突**
