@@ -1,8 +1,5 @@
 fSlider_ws是一个Node.js的超轻量级的WebSocket扩展框架。
 
-#### 诞生历史
-诞生于项目fSlider。最初目的是为了给fSlider增加移动终端实时控制HTML5幻灯片播放功能，本不想重造轮子，但目前已有的框架如Socket.IO等过于重量级，有太多不需要的功能，由于轻量级质量的原因而不敢拿来使用。再加上那时正在研究WebSocket协议，于是打算自己写一个小型框架，不仅仅是使用，也当做是对知识的理解。由于目标很小，当初仅支持极少量utf8编码的文本传输。后来这学期学了计算机网络觉得很有意思，忽然记起来自己以前实现的这个不完整的应用层协议，于是头脑一热：不如把它变成一个独立的完整的开源项目。
-
 #### 特色
 + 本着易于使用的原则，当然以容易使用为首～
 + 无论客户端还是服务器仅支持WebSocket协议，并且绝对轻量级。
@@ -134,65 +131,6 @@ npm test
   </body>
 ```
 
-[参考手册-Server端](https://github.com/abbshr/fSlider-WebSocketFramework/wiki/Server%E7%AB%AF%E5%8F%82%E8%80%83%E6%89%8B%E5%86%8C)
+###[参考手册-Server端](https://github.com/abbshr/fSlider-WebSocketFramework/wiki/Server%E7%AB%AF%E5%8F%82%E8%80%83%E6%89%8B%E5%86%8C)
 
-### Browser参考手册
-这部分是浏览器上的fslider_ws框架的详细使用说明。浏览器端的wsf依赖event.js模块。event.js为其提供了Custome-DOM事件驱动。
-
-+ wsf对象
-  - `wsf.connect`方法
-    @ws_url，@callback  
-    连接到fslider服务器
-  - `wsf.emit`方法
-    继承自event.js提供的EventEmitter.emit  
-    触发系统级事件
-  - `wsf.on`方法
-    继承自event.js提供的EventEmitter.emit  
-    监听系统级事件
-  - `wsf.ref`属性
-    页面中所有websocket连接的重连计时器的引用
-+ socket对象
-  - `socket.url`属性
-    fslider服务器的url
-  - `socket.cb`属性
-    `connect`事件回调函数
-  - `socket.expire`属性
-    重新连接的等待时间（ms）
-  - `socket.id`属性
-    系统分配给每个socket的唯一标识
-  - `socket.autoreconnect`属性
-    是否自动重连
-  - `socket.sysEmit`方法
-    继承自event.js提供的EventEmitter.emit  
-    触发系统级事件
-  - `socket.emit`方法
-    @event，@data
-    覆盖event.js提供的EventEmitter.emit  
-    向服务器发送event
-  - `socket.on`方法
-    监听来自服务器的事件
-  - `socket.send`方法
-    `socket.emit('date', data)`的语法糖。
-  - `socket.recive`方法
-    `socket.on('data', callback)`的语法糖。
-  - `socket.close`方法
-    发送关闭连接请求。
-
-##### System-Level Events
-
-**Note：应用程序里定义的事件名称尽量不要与这些预定义的事件名称冲突**
-
-+ wsf
-  - `#disconnect`
-  回调参数：client。  
-  （全局）有连接与服务器断开时触发。
-+ socket
-  - `#open`
-    回调参数：client。  
-    连接成功建立时触发。
-  - `#close`
-    回调参数：close_info。  
-    连接关闭时触发。
-  - `#error`
-    回调参数：error。
-    当连接中发生错误时触发。  
+###[参考手册-Browser端](https://github.com/abbshr/fSlider-WebSocketFramework/wiki/Browser%E7%AB%AF%E5%8F%82%E8%80%83%E6%89%8B%E5%86%8C)
