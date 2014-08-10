@@ -11,6 +11,7 @@ fSlider_ws是一个Node.js的超轻量级的WebSocket扩展框架。
 + 命名空间支持，也就是说如果你想搞个多频道app，绝对没问题的～
 + 支持自定义事件（这个想法参考Socket.IO）
 + 自带配合Server的浏览器端框架
++ 附带一个WebSocket non-browser客户端
 + 框架很小，不过功能可不弱哦～
 + 详细的日志输出
 + 无第三方模块依赖（modules中的模块全是从这个项目分离出来的）
