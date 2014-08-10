@@ -9,6 +9,8 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
     @httpServer  
     取消对httpServer上`upgrade`事件的监听。
   - `wsf.connect`方法
+    @wsurl, @callback
+    作为websocket的非浏览器客户端，连接到指定fslider_ws websocket服务器，连接后会触发wsf上的`connected`事件。
 + wsf.Server类：\[@httpServer\],\[@options\]，创建wsfServer实例
   - `server.getSocketIdCluster`方法
     => Array  
@@ -74,6 +76,9 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `#close`
     回调参数：解绑定的http.Server实例。  
     解除绑定一个http.Server实例时触发。
+  - `#connected`
+    回调函数：Client实例
+    调用wsf.connect成功建立连接后触发。
 + server
   - `#uptolimit`
     回调参数：server.MAX。  
