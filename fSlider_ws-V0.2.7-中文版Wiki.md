@@ -19,7 +19,7 @@ fSlider_ws是一个Node.js的超轻量级的WebSocket扩展框架。
 
 ### 测试一下
 
-```sh
+```bash
 npm install fslider_ws
 
 npm test
