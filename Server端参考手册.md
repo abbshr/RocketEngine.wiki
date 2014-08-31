@@ -61,9 +61,13 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   @timeout  
   设置该socket的超时等待
   - `client.destory`方法
-  强制关闭连接。即服务器自主断开底层TCP连接。
+  强制关闭异常连接。服务器自主断开底层TCP连接。
+  - `client.end`方法
+  关闭底层TCP连接,常在"关闭握手阶段"结束后调用.服务器自主断开底层TCP连接.
   - `client.close`方法
-  正常关闭连接。发送`CLOSE HandShake Frame`。
+  @code:状态码  
+  @reason:关闭理由  
+  正常关闭连接,进入关闭握手阶段,发送`CLOSE HandShake Frame`。如果之前已经发送过close frame,则该方法什么也不做.
   
 ##### System-Level Events
 
@@ -87,14 +91,20 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
     回调参数：client。  
     握手阶段完成时触发。
   - `#closing`
-    回调参数：client。  
-    （全局）当接收到来自客户端的关闭连接请求时触发。
+    回调参数：undefined。  
+    （全局）当接收到来自客户端的close frame时触发。
+  - `#serverclose`
+    回调参数: undefined.  
+    (全局)底层TCP连接准备断开连接(发送FIN Packet)时触发.
+  - `#clientclose`
+    回调参数: undefined.  
+    (全局)接收到客户端发送的FIN Packet时触发.
   - `#disconnected`
-    回调参数：client。  
+    回调参数：state_code {Number}。  
     （全局）当底层连接完全关闭时触发。
   - `#drained`
     回调参数：socket.bufferSize。  
-    （全局）当系统内核缓存清空时触发。
+    （全局）当操作系统用户态缓存队列清空时触发。
   - `#timeout`
     回调参数：undefined。  
     （全局）socket超时触发。
@@ -109,14 +119,20 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
     回调参数：client。  
     握手阶段完成时触发。
   - `#closing`
-    回调参数：client。  
-    当接收到来自客户端的关闭连接请求时触发。
+    回调参数：undefined。  
+    当接收到来自客户端的close frame时触发。
+  - `#serverclose`
+    回调参数: undefined.  
+    底层TCP连接准备断开(发送FIN Packet)时触发.
+  - `#clientclose`
+    回调参数: undefined.  
+    客户端TCP连接准备断开(回复FIN Packet)时触发.
   - `#disconnected`
-    回调参数：client。  
+    回调参数：state_code {Number}。  
     当底层连接完全关闭时触发。
   - `#drained`
     回调参数：socket.bufferSize。  
-    当系统内核缓存清空时触发。
+    当操作系统用户态缓存队列清空时触发。
   - `#timeout`
     回调参数：undefined。  
     socket超时触发。
@@ -129,3 +145,13 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `#pong`
     回调参数：client。
     收到Pong包时触发。  
+
+### WebSocket连接关闭阶段的事件触发顺序
+对于一次正常的关闭,事件会按如下顺序触发:
+
+1. `#closing`
+2. `#serverclose`
+3. `#clientclose`
+3. `#disconnected`
+
+*Note:一般情况下,如果需要监听断开连接事件,仅向`disconnected`事件添加监听器即可,代表底层连接完全关闭.对于开发人员,或许你会需要监听连接关闭过程中每一阶段的关闭情况,这是可以在`sessionend`事件和/或`closing`事件上添加监听器.*
