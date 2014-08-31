@@ -38,6 +38,7 @@
   - `socket.recive`方法
     `socket.on('data', callback)`的语法糖。
   - `socket.close`方法
+    \[@code\]  
     发送关闭连接请求。
 
 ##### System-Level Events
