@@ -65,8 +65,7 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `client.end`方法
   关闭底层TCP连接,常在"关闭握手阶段"结束后调用.服务器自主断开底层TCP连接.
   - `client.close`方法
-  @code:状态码  
-  @reason:关闭理由  
+  @code:状态码, \[@reason:关闭理由\]  
   正常关闭连接,进入关闭握手阶段,发送`CLOSE HandShake Frame`。如果之前已经发送过close frame,则该方法什么也不做.
   
 ##### System-Level Events
