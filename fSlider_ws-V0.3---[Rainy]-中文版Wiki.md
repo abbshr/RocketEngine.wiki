@@ -17,6 +17,12 @@ fSlider_ws是一个Node.js的超轻量级的WebSocket扩展框架。
 + 无第三方模块依赖（modules中的模块全是从这个项目分离出来的）
 + 适合newbies学习Node.js和WebSocket
 
+#### 依赖模块
+
++ [execQ](https://github.com/abbshr/execQ): 异步执行命令队列
++ [event.js](https://github.com/abbshr/event.js): Node-style前端Pub/Sub事件驱动编程框架
++ [colorlogger](https://github.com/abbshr/colorlogger): 保存/加载/输出彩色终端日志
+
 ### 测试一下
 
 ```bash
