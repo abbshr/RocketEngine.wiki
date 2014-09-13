@@ -67,6 +67,9 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `client.close`方法
   @code:状态码, \[@reason:关闭理由\]  
   正常关闭连接,进入关闭握手阶段,发送`CLOSE HandShake Frame`。如果之前已经发送过close frame,则该方法什么也不做.
+  - `client.fragmentSize`属性
+  设置分片大小.待发送的数据帧大小超过这个限定时,会自动将其分片发送.  
+  注意,如果发送尺寸较大的二进制文件如高清图片,建议根据操作系统的缓冲设定来重置分片大小,以免缓冲区长时间内被同一个帧全部占用,导致应用卡顿.
   
 ##### System-Level Events
 
