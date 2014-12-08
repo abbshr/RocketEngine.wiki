@@ -67,13 +67,13 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `client.close`方法
   @code:状态码, \[@reason:关闭理由\]  
   正常关闭连接,进入关闭握手阶段,发送`CLOSE HandShake Frame`。如果之前已经发送过close frame,则该方法什么也不做.
-  -`client.identify`方法
+  - `client.identify`方法  
   @id, @callback  
   用id向ws服务器实例注册该client, 如果指定id已被注册,则callback参数为err.
-  -`client.set`方法
+  - `client.set`方法
   @key, @value  
   在一个client的命名空间下存储自定义键-值对.
-  -`client.get`方法
+  - `client.get`方法  
   @key  
   根据key返回存储数据.
   - `client.fragmentSize`属性
