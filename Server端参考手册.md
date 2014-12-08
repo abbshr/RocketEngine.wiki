@@ -12,16 +12,16 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
     @wsurl, @callback  
     作为websocket的非浏览器客户端，连接到指定fslider_ws websocket服务器，连接后会触发wsf上的`connected`事件。
 + wsf.Server类：\[@httpServer\],\[@options\]，创建wsfServer实例
-  - `server.getSocketIdCluster`方法
+  - `server.getRegistedId`方法
     => Array  
-    返回连接到当前server的客户端组成的数组。
+    返回连接到当前server的已注册客户端的id组成的数组。
   - `server.getClient`方法
     @id  
     => Client  
-    根据给定id返回客户端实例
-  - `server.getSocketsLength`方法
+    根据已注册的id返回客户端实例
+  - `server.getConnectCount`方法
     => Number  
-    返回连接到当前server的客户端数量
+    返回连接到当前server的全部(包括未注册)客户端数量
   - `server.bind`方法
     @server，\[@options\]  
     手动为server添加监听的HTTP服务器
@@ -39,7 +39,7 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
     向客户端广播event
   - `server.removeListener`方法
     继承自EventEmitter.prototype.removeListener
-+ Client类：@socket，以net.Socket实例为参数实例化一个客户端Socket引用
++ Client类：@socket，@sockets_queue 以net.Socket实例为参数实例化一个客户端Socket引用
   - `client.emit`方法
   @event，@data，\[@mask\]  
   覆盖了集成的.emit方法。向这个客户端发送event。
@@ -67,6 +67,15 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `client.close`方法
   @code:状态码, \[@reason:关闭理由\]  
   正常关闭连接,进入关闭握手阶段,发送`CLOSE HandShake Frame`。如果之前已经发送过close frame,则该方法什么也不做.
+  -`client.identify`方法
+  @id, @callback  
+  用id向ws服务器实例注册该client, 如果指定id已被注册,则callback参数为err.
+  -`client.set`方法
+  @key, @value  
+  在一个client的命名空间下存储自定义键-值对.
+  -`client.get`方法
+  @key  
+  根据key返回存储数据.
   - `client.fragmentSize`属性
   设置分片大小.待发送的数据帧大小超过这个限定时,会自动将其分片发送.  
   注意,如果发送尺寸较大的二进制文件如高清图片,建议根据操作系统的缓冲设定来重置分片大小,以免缓冲区长时间内被同一个帧全部占用,导致应用卡顿.
