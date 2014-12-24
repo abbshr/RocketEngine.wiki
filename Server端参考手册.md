@@ -54,6 +54,9 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `client.emitCtrl`方法
   @Opcode，@statusCode，@Payload_data，\[@MASK\]  
   向客户端发送控制帧。一般该方法不需要应用程序去调用，应该由fslider_ws自己的逻辑控制调用。
+  - `client.emitRaw`方法  
+  @rawdata  
+  向客户端发送最原始的非控制帧(数据帧).建议用于分片的快速转发,这种方式内存开销最低,基本保持不变.
   - `client.sysEmit`方法
   @event，@data  
   在服务器端触发系统级事件。常用于socket接收到来自客户端的事件消息时通知给应用程序。一般该方法不需要应用程序去调用，应该由fslider_ws自己的逻辑控制调用。
@@ -155,7 +158,53 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
     收到Ping包时触发
   - `#pong`
     回调参数：client。
-    收到Pong包时触发。  
+    收到Pong包时触发。
+  - `#firstfragment`  
+    回调参数: { type: type, f_data: fragmentdata }  
+    收到第一个分片时触发,此时可以获取这组分片的类型(文本/二进制)
+  - `#fragment`  
+    回调参数: fragmentdata  
+    接受后续分片(第2~第n-1个)时触发.
+  - `#lastfragment`  
+    回调参数: fragmentdata  
+    收到最后一个分片时触发.
+
+### Caveats
+v0.4.x中对数据接受模块进行了重构,采用outflow mode(流失模式)作为默认的数据接受模式替换了v0.3.x中store mode(存储模式),极大地降低了大数据传输过程中的内存占用.但也提供了v0.3.x的默认模式选项, 转移到了`Transformer`实例的`handleFragment`方法中,不过该方法默认是禁用的.
+
+如何使用v0.4.x`流失模式`?
+
+`handleFragment`就是个例子.
+
+```js
+// store mode in v0.4.x
+function (callback) {
+  var self = this;
+
+  function onFragment(f_payload_data) {
+    self.f_payload_data.push(f_payload_data);
+  }
+
+  self.client
+    .once('firstfragment', function (fragment) {
+      self.f_type = fragment.type;
+      self.f_payload_data.push(fragment.f_data);
+    })
+    .on('fragment', onFragment)
+    .once('lastfragment', function (f_payload_data) {
+      self.f_payload_data.push(f_payload_data);
+      var raw_data = Buffer.concat(self.f_payload_data);
+      
+      self.f_payload_data = [];
+      self.client.removeListener('fragment', onFragment);
+      
+      if (self.f_type == "binary")
+        subParser.binaryParser(raw_data, callback);
+      else if (self.f_type == "text")
+        subParser.textParser(raw_data, callback);
+    });
+};
+```
 
 ### WebSocket连接关闭阶段的事件触发顺序
 对于一次正常的关闭,事件会按如下顺序触发:
