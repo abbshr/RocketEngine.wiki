@@ -1,3 +1,5 @@
+_Notice: `firstfragment`, `fragment`, `lastfragment`三个事件已弃用, 请使用流式分片!_
+
 ### Server参考手册
 Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详细配置参数以及全部系统级事件。
 
@@ -159,51 +161,19 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `#pong`
     回调参数：client。
     收到Pong包时触发。
-  - `#firstfragment`  
-    回调参数: { type: type, f_data: fragmentdata }  
-    收到第一个分片时触发,此时可以获取这组分片的类型(文本/二进制)
-  - `#fragment`  
-    回调参数: fragmentdata  
-    接受后续分片(第2~第n-1个)时触发.
-  - `#lastfragment`  
-    回调参数: fragmentdata  
-    收到最后一个分片时触发.
 
 ### Caveats
-v0.4.x中对数据接受模块进行了重构,采用outflow mode(流失模式)作为默认的数据接受模式替换了v0.3.x中store mode(存储模式),极大地降低了大数据传输过程中的内存占用.但也提供了v0.3.x的默认模式选项, 转移到了`Transformer`实例的`handleFragment`方法中,不过该方法默认是禁用的.
+v0.4.x中对数据接受模块进行了重构, 新增了`streamParser`, 为分片提供了流式解析方式. 取代v0.3.x中的(`store mode`)存储模式. 极大程度降低了内存开销.
 
-如何使用v0.4.x`流失模式`?
-
-`handleFragment`就是个例子.
+如何使用v0.4.x`流式分片`? 非常简单, 因为回调函数的参数dataStream就是一个可读流!
 
 ```js
-// store mode in v0.4.x
-function (callback) {
-  var self = this;
-
-  function onFragment(f_payload_data) {
-    self.f_payload_data.push(f_payload_data);
-  }
-
-  self.client
-    .once('firstfragment', function (fragment) {
-      self.f_type = fragment.type;
-      self.f_payload_data.push(fragment.f_data);
-    })
-    .on('fragment', onFragment)
-    .once('lastfragment', function (f_payload_data) {
-      self.f_payload_data.push(f_payload_data);
-      var raw_data = Buffer.concat(self.f_payload_data);
-      
-      self.f_payload_data = [];
-      self.client.removeListener('fragment', onFragment);
-      
-      if (self.f_type == "binary")
-        subParser.binaryParser(raw_data, callback);
-      else if (self.f_type == "text")
-        subParser.textParser(raw_data, callback);
-    });
-};
+wsf.on('connected', function (client) {
+  // stream mode
+  client.on('media', function (dataStream) {
+    dataStream.pipe(dst);
+  });
+});
 ```
 
 ### WebSocket连接关闭阶段的事件触发顺序
