@@ -46,7 +46,8 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   @event，@data，\[@mask\]  
   覆盖了集成的.emit方法。向这个客户端发送event。
   - `client.on`方法  
-  继承自EventEmitter.prototype.on。
+  继承自EventEmitter.prototype.on.  
+  回调参数: @dataStream | @data
   - `client.send`方法
   @data  
   `client.emit`的语法糖，向客户端触发`'data'`事件，等价于`client.emit('data', data)`。
@@ -165,16 +166,24 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
 ### Caveats
 v0.4.x中对数据接受模块进行了重构, 新增了`streamParser`, 为分片提供了流式解析方式. 取代v0.3.x中的(`store mode`)存储模式. 极大程度降低了内存开销.
 
-如何使用v0.4.x`流式分片`? 非常简单, 因为回调函数的参数dataStream就是一个可读流!
+如何使用v0.4.x`流式分片`? 非常简单, 因为回调函数的参数src在流模式中是一个可读流!
 
 ```js
 wsf.on('connected', function (client) {
   // stream mode
-  client.on('media', function (dataStream) {
-    dataStream.pipe(dst);
+  client.on('media', function (src) {
+    // because I didn't implement whole stream by now
+    // so, if u r not sure whether it'll receive in fragments
+    // u have to do this test:
+    if (src instanceof Buffer)
+      console.log(src);
+    else
+      src.pipe(dst);
   });
 });
 ```
+
+**Notice: 如果src是可读流,那么请尽快消费`src`,避免过多数据在内存中驻留!**
 
 ### WebSocket连接关闭阶段的事件触发顺序
 对于一次正常的关闭,事件会按如下顺序触发:
