@@ -183,7 +183,7 @@ wsf.on('connected', function (client) {
 });
 ```
 
-**Notice: 如果src是可读流,那么请尽快消费`src`,避免过多数据在内存中驻留!**
+**Notice: 为了避免过多数据在内存中驻留, 默认开启了Node stream的flowing mode. 请添加`.pipe()`或`"data"`事件回调防止数据丢失!**
 
 ### WebSocket连接关闭阶段的事件触发顺序
 对于一次正常的关闭,事件会按如下顺序触发:
