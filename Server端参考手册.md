@@ -1,4 +1,5 @@
 _Notice: `firstfragment`, `fragment`, `lastfragment`三个事件已弃用, 请使用流式分片!_
+_Notice: `client.emitRaw()已弃用.`_
 
 ### Server参考手册
 Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详细配置参数以及全部系统级事件。
@@ -57,9 +58,6 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   - `client.emitCtrl`方法
   @Opcode，@statusCode，@Payload_data，\[@MASK\]  
   向客户端发送控制帧。一般该方法不需要应用程序去调用，应该由fslider_ws自己的逻辑控制调用。
-  - `client.emitRaw`方法  
-  @rawdata  
-  向客户端发送最原始的非控制帧(数据帧).建议用于分片的快速转发,这种方式内存开销最低,基本保持不变.
   - `client.sysEmit`方法
   @event，@data  
   在服务器端触发系统级事件。常用于socket接收到来自客户端的事件消息时通知给应用程序。一般该方法不需要应用程序去调用，应该由fslider_ws自己的逻辑控制调用。
