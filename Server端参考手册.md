@@ -1,5 +1,6 @@
 _Notice: `firstfragment`, `fragment`, `lastfragment`三个事件已弃用, 请使用流式分片!_
 _Notice: `client.emitRaw()已弃用.`_
+_Notice: 新增了流式API_
 
 ### Server参考手册
 Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详细配置参数以及全部系统级事件。
@@ -42,22 +43,22 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
     向客户端广播event
   - `server.removeListener`方法
     继承自EventEmitter.prototype.removeListener
-+ Client类：@socket，@sockets_queue 以net.Socket实例为参数实例化一个客户端Socket引用
++ Client类：@socket，@sockets_queue, @isClient 以net.Socket实例为参数实例化一个客户端Socket引用
   - `client.emit`方法
-  @event，@data，\[@mask\]  
+  @event，@data | @dataStream  
   覆盖了集成的.emit方法。向这个客户端发送event。
   - `client.on`方法  
   继承自EventEmitter.prototype.on.  
   回调参数: @dataStream | @data
   - `client.send`方法
-  @data  
+  @data | @dataStream  
   `client.emit`的语法糖，向客户端触发`'data'`事件，等价于`client.emit('data', data)`。
   - `client.recive`方法
   @callback  
   `client.on`的语法糖，监听来自客户端的`data`事件，等价于`client.on('data', callback)`。
   - `client.emitCtrl`方法
-  @Opcode，@statusCode，@Payload_data，\[@MASK\]  
-  向客户端发送控制帧。一般该方法不需要应用程序去调用，应该由fslider_ws自己的逻辑控制调用。
+  @Opcode，@statusCode，@Payload_data  
+  向客户端发送控制帧。一般该方法不需要应用程序去调用，应该由rocket-engine自己的逻辑控制调用。
   - `client.sysEmit`方法
   @event，@data  
   在服务器端触发系统级事件。常用于socket接收到来自客户端的事件消息时通知给应用程序。一般该方法不需要应用程序去调用，应该由fslider_ws自己的逻辑控制调用。
@@ -82,7 +83,7 @@ Ok，下面进入正题。以下内容是fslider_ws提供的全部功能、详�
   根据key返回存储数据.
   - `client.fragmentSize`属性
   设置分片大小.待发送的数据帧大小超过这个限定时,会自动将其分片发送.  
-  注意,如果发送尺寸较大的二进制文件如高清图片,建议根据操作系统的缓冲设定来重置分片大小,以免缓冲区长时间内被同一个帧全部占用,导致应用卡顿.
+  注意,如果发送尺寸较大的二进制文件如高清图片,建议根据情况设定来重置分片大小,以免应用卡顿.
   
 ##### System-Level Events
 
@@ -179,6 +180,17 @@ wsf.on('connected', function (client) {
       src.pipe(dst);
   });
 });
+```
+
+v0.5版本提供了完整的流式(stream)API, 极大简化了媒体流/数据流的传输过程, 减轻了服务器内存压力. 
+
+```js
+// example: 使用v0.5流式API接收数据流, 转发数据流.
+socket.on('lol', function (imgstream) {
+    imgstream.pipe(fs.createWriteStream('./dump.gif')).on('finish', function () {
+      socket.send(fs.createReadStream('./dump.gif'));
+    });
+  });
 ```
 
 **Notice: 为了避免过多数据在内存中驻留, 默认开启了Node stream的flowing mode. 请添加`.pipe()`或`"data"`事件回调防止数据丢失!**
