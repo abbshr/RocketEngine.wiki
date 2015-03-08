@@ -1,5 +1,5 @@
-_Notice: `firstfragment`, `fragment`, `lastfragment`三个事件已弃用, 请使用流式分片!_
-_Notice: `client.emitRaw()已弃用.`_
+_Notice: `firstfragment`, `fragment`, `lastfragment`三个事件已弃用, 请使用流式分片!_  
+_Notice: `client.emitRaw()已弃用.`_  
 _Notice: 新增了流式API_
 
 ### Server参考手册
